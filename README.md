@@ -20,11 +20,19 @@ One call evolves from cosmological parameters (internal 2LPT) or a MUSIC/Gadget 
 
 ## 2. Installation
 
-From the repository root (pure Python + runtime NVRTC kernel compilation; installs in a few seconds):
+Install from PyPI (pure Python + runtime NVRTC kernel compilation; installs in a few seconds):
 
 ```bash
-pip install .                # if CuPy is already installed
-pip install ".[cuda12]"      # or install CuPy for CUDA 12 (".[cuda11]" for CUDA 11)
+pip install cuap3mpy              # if CuPy is already installed
+pip install "cuap3mpy[cuda12]"    # or install CuPy for CUDA 12 ("cuap3mpy[cuda11]" for CUDA 11)
+```
+
+Or install directly from GitHub / a local clone:
+
+```bash
+pip install git+https://github.com/cuap3mpy/cuap3mpy.git
+# or from a local checkout:
+pip install .
 ```
 
 Force and transfer tables are generated automatically on first use (~30 s on an RTX 4090) and cached under `~/.cache/cuap3mpy` (override with the `CUAP3MPY_CACHE` environment variable).
