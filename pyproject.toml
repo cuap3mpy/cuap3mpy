@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cuap3mpy"
+version = "0.1.0"
+description = "GPU cosmological N-body simulation: adaptive P3M on CuPy"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = ["numpy", "h5py"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: BSD License",
+    "Environment :: GPU :: NVIDIA CUDA",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.urls]
+Homepage = "https://github.com/cuap3mpy/cuap3mpy"
+Repository = "https://github.com/cuap3mpy/cuap3mpy"
+
+[project.optional-dependencies]
+cuda12 = ["cupy-cuda12x"]
+cuda11 = ["cupy-cuda11x"]
+camb = ["camb"]
+class = ["classy"]
+
+[project.scripts]
+cuap3mpy = "cuap3mpy.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["cuap3mpy*"]
